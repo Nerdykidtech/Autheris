@@ -2,6 +2,9 @@
 .DS_Store
 xcuserdata/
 
+# Profiling output written beside the app when a run or test is profiled.
+*.profraw
+
 # Local secret files. Nothing in this repository reads one today — the Teenybase
 # backend that used to live under `Vaultic/backend/` has been removed — but these
 # are the file shapes that hold credentials for every tool that uses them, and
