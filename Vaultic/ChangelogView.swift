@@ -55,6 +55,14 @@ struct ChangelogRelease: Identifiable, Sendable {
     
     static let catalog: [ChangelogRelease] = [
         ChangelogRelease(
+            id: "3.3",
+            version: "3.3",
+            date: "December 9, 2026",
+            changes: [
+                "Settings → Help has Export Diagnostics, which writes a local file with app and device details, token counts and sync state to help with support. It never contains a code, a label, an account or a secret, and nothing is uploaded — you choose where the file goes."
+            ]
+        ),
+        ChangelogRelease(
             id: "3.2.3",
             version: "3.2.3",
             date: "October 29, 2026",
