@@ -26,6 +26,11 @@ import AppKit
 /// recordings. Someone who has turned that setting off is left alone.
 @MainActor
 final class WindowCaptureExclusion: ObservableObject {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
 
     /// Whether the app is currently excluding its windows from capture.
     @Published private(set) var isExcluding = false

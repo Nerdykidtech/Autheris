@@ -10,6 +10,11 @@ import Observation
 @MainActor
 @Observable
 final class TokenOrganizationStore {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
     /// The `@AppStorage` key for the Settings switch that turns folders on.
     /// Off by default: a user who never opens it sees the list as it always was.
     nonisolated static let enabledKey = "foldersEnabled"

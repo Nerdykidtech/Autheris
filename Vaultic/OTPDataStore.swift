@@ -187,7 +187,7 @@ final class OTPDataStore: ObservableObject {
         }
     }
 
-    deinit {
+    nonisolated deinit {
         vaultRetryObservers.forEach(NotificationCenter.default.removeObserver)
     }
 
