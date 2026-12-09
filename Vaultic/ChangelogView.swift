@@ -55,6 +55,14 @@ struct ChangelogRelease: Identifiable, Sendable {
     
     static let catalog: [ChangelogRelease] = [
         ChangelogRelease(
+            id: "3.2.3",
+            version: "3.2.3",
+            date: "October 29, 2026",
+            changes: [
+                "Autheris's App Store text is refreshed in all seven languages. The app itself is unchanged."
+            ]
+        ),
+        ChangelogRelease(
             id: "3.2.2",
             version: "3.2.2",
             date: "October 27, 2026",

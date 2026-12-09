@@ -29,8 +29,13 @@
       shouldUseLaunchSchemeArgsEnv = "YES"
       shouldAutocreateTestPlan = "YES">
       <Testables>
+         <!-- Serial, not parallel. OTPDataStoreSyncTests, PreferencesStoreTests,
+              VaultKeychainTests and AppLockManagerTests all read and write the
+              same simulator Keychain items; run in parallel processes against
+              one simulator they interfere and the CI run fails intermittently. -->
          <TestableReference
-            skipped = "NO">
+            skipped = "NO"
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A17E57012F5D320E00198CC7"

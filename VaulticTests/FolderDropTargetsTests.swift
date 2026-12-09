@@ -14,6 +14,9 @@ final class FolderDropTargetsTests: XCTestCase {
 
         XCTAssertEqual(targets.folder(at: CGPoint(x: 120, y: 20)), work)
         XCTAssertEqual(targets.folder(at: CGPoint(x: 200, y: 25)), home)
+        // Suspend before the main-actor object is freed. Released without a
+        // suspension, `swift_task_deinitOnExecutor` aborts on iOS 26.
+        await Task.yield()
     }
 
     func testAPointOutsideEveryChipFindsNothing() async {
@@ -22,5 +25,6 @@ final class FolderDropTargetsTests: XCTestCase {
 
         XCTAssertNil(targets.folder(at: CGPoint(x: 185, y: 20)), "between chips")
         XCTAssertNil(targets.folder(at: CGPoint(x: 120, y: 300)), "down in the grid")
+        await Task.yield()
     }
 }

@@ -81,13 +81,20 @@ final class AppLockManagerTests: XCTestCase {
     // MARK: - The unlock button
 
     func testTheUnlockButtonNamesFaceIDWhenTheAppMayUseIt() async {
-        XCTAssertEqual(manager(.faceID(allowed: true)).unlockBiometry, .faceID)
+        // Held in a local and released after a suspension, not as a temporary of
+        // the assertion: freeing a main-actor object without ever suspending
+        // crashes the Swift runtime on iOS 26 (`swift_task_deinitOnExecutor`).
+        let lock = manager(.faceID(allowed: true))
+        XCTAssertEqual(lock.unlockBiometry, .faceID)
+        await Task.yield()
     }
 
     func testTheUnlockButtonDoesNotPromiseFaceIDTheAppHasBeenRefused() async {
         // The hardware is Face ID, but the user turned it off for Autheris: the
         // system will ask for the passcode, so the button must not say Face ID.
-        XCTAssertEqual(manager(.faceID(allowed: false)).unlockBiometry, .none)
+        let lock = manager(.faceID(allowed: false))
+        XCTAssertEqual(lock.unlockBiometry, .none)
+        await Task.yield()
     }
 
     // MARK: - No passcode
