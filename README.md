@@ -4,12 +4,13 @@
 
 # Autheris
 
-**A privacy-first two-factor authenticator for iPhone, iPad, Mac and Apple Watch.**
+**A privacy-first two-factor (2FA) authenticator for iPhone, iPad, Mac and Apple Watch.**
 
 Your codes stay on your device. No account, no server, no tracking.
 
 <a href="https://apps.apple.com/app/id6760686327"><img src="https://img.shields.io/badge/App_Store-Download-0D96F6?style=flat-square&logo=apple&logoColor=white" alt="Download on the App Store"></a>
-<img src="https://img.shields.io/badge/iOS_·_iPadOS_·_macOS_·_watchOS-26+-111111?style=flat-square&logo=apple&logoColor=white" alt="iOS, iPadOS, macOS and watchOS 26 or later">
+<img src="https://img.shields.io/badge/iOS_·_iPadOS_·_watchOS-26+-111111?style=flat-square&logo=apple&logoColor=white" alt="iOS, iPadOS and watchOS 26 or later">
+<img src="https://img.shields.io/badge/macOS-14+-111111?style=flat-square&logo=apple&logoColor=white" alt="macOS 14 or later">
 <a href="https://github.com/Nerdykidtech/Autheris/actions/workflows/pr-checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/Nerdykidtech/Autheris/pr-checks.yml?style=flat-square&label=build" alt="Build status"></a>
 <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift and SwiftUI">
 <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
@@ -26,9 +27,15 @@ Your codes stay on your device. No account, no server, no tracking.
 
 ## Overview
 
-Autheris generates the time-based (TOTP) and counter-based (HOTP) one-time codes that protect your accounts. It keeps the secrets behind them in the system Keychain, on your device. It has no backend of its own, and nothing leaves your device unless you export it or turn on iCloud Sync.
+Autheris generates the time-based (TOTP) and counter-based (HOTP) one-time codes that protect your accounts. It keeps the secrets behind them in the system Keychain, on your device. It has no backend of its own, and nothing leaves your device unless you export it, turn on iCloud Sync, or leave service-logo lookup on (Settings → Privacy).
 
 It is one native SwiftUI codebase for every Apple platform: no Catalyst and no stretched iPad app on the Mac.
+
+**Why Autheris**
+
+- **No account, no server** — there is nothing to sign up for and no backend to breach.
+- **Open source under MIT** — the security model can be audited, not just claimed.
+- **Native everywhere** — iPhone, iPad, Mac and Apple Watch from one SwiftUI codebase.
 
 ## Features
 
@@ -42,6 +49,7 @@ It is one native SwiftUI codebase for every Apple platform: no Catalyst and no s
 **Privacy and security**
 - App Lock with Face ID, Touch ID or your passcode. It re-locks 30 seconds after you leave, and asks again before sensitive actions such as exporting, backing up or showing a setup key
 - Codes are hidden in the app switcher and while the screen is recorded or mirrored
+- Open source under the MIT license, so every claim on this page can be checked
 - Copied codes never sync to your other devices, and the clipboard clears after 60 seconds
 - Password-encrypted backups (AES-256-GCM, PBKDF2 with 600,000 iterations) that stay out of iCloud and computer backups
 - Optional iCloud Sync, off by default, with secrets end-to-end encrypted in your private CloudKit database
