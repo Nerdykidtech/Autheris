@@ -15,6 +15,10 @@ A version number lives in four places, and a release is not finished until they 
 
 `VaulticTests/ChangelogReleaseTests.swift` fails if (1) and (2) disagree, because bumping the version without adding its notes is the drift that is easiest to miss — the app cheerfully reports a release its own changelog has never heard of.
 
+## [3.2.3] — October 29, 2026
+
+This release refreshes Autheris's App Store text in all seven languages. The app itself is unchanged.
+
 ## [3.2.2] — October 27, 2026
 
 Brings the 3.2.1 fixes that apply to iPhone and iPad to iOS, where 3.2.1 was not released.
