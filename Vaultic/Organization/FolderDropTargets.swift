@@ -15,6 +15,11 @@ final class FolderDropTargets {
     /// The folder whose chip the grabber is over, or `nil`.
     var hoveredFolder: UUID?
 
+    /// Released without hopping to the main actor. An isolated deinit goes through
+    /// `swift_task_deinitOnExecutor`, which aborts on iOS 26 when the object is
+    /// freed outside a task scope.
+    nonisolated deinit {}
+
     /// The folder whose chip contains `point`, a global position.
     func folder(at point: CGPoint) -> UUID? {
         frames.first { $0.value.contains(point) }?.key

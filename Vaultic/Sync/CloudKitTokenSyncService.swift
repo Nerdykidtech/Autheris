@@ -74,6 +74,11 @@ extension CKDatabase: CloudRecordSaving {}
 /// on the next edit, foreground, or silent push.
 @MainActor
 final class CloudKitTokenSyncService: TokenSyncService {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
     /// Container declared by `Vaultic.entitlements`.
     ///
     /// `nonisolated` because it is read as the default value of `init`'s

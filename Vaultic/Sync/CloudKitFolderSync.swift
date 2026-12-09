@@ -64,6 +64,11 @@ nonisolated enum FolderRecordCodec {
 /// The CloudKit side of folder sync, in the user's private database.
 @MainActor
 final class CloudKitFolderSync: FolderSyncing {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
     /// Tries a push at most this often. A second pass re-reads the server's copy
     /// after another device wrote first, so it decides against the current record.
     private static let maxAttempts = 2

@@ -22,6 +22,11 @@ protocol WatchTokenRelayService: AnyObject {
 /// The relay for a platform with no watch. Every call is inert.
 @MainActor
 final class DisabledWatchTokenRelay: WatchTokenRelayService {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
     func push(_ tokens: [OTPCode]) {}
 }
 
@@ -181,6 +186,10 @@ import WatchConnectivity
 /// rolled back by the two arriving out of order.
 @MainActor
 final class WatchConnectivityTokenRelay: NSObject, WatchTokenRelayService {
+
+    /// Nonisolated so release never hops to the main actor; see the note on
+    /// `DisabledWatchTokenRelay`.
+    nonisolated deinit {}
 
     private let session: WCSession?
 

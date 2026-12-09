@@ -192,6 +192,11 @@ nonisolated enum VaultKeychain {
 /// With no context, a bound item can't be read or written, and the caller waits.
 @MainActor
 final class VaultSession {
+    /// Nonisolated so release never hops to the main actor. An isolated deinit
+    /// goes through `swift_task_deinitOnExecutor`, which aborts on iOS 26 when
+    /// the object is freed outside a task scope.
+    nonisolated deinit {}
+
     static let shared = VaultSession()
 
     private(set) var context: LAContext?
