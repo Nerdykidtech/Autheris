@@ -78,6 +78,11 @@ struct SettingsView: View {
     @State private var supportSubject = "Support Request from Autheris User"
     @State private var supportBody = SupportMailData.troubleshootingTemplate()
     @State private var showingSupportError = false
+    /// The diagnostics file being offered, and any failure to build it.
+    @State private var diagnosticsShareURL: URL?
+    @State private var showingDiagnosticsShare = false
+    @State private var diagnosticsErrorMessage: String?
+    @State private var showingDiagnosticsError = false
     @State private var showingAppLockUnavailable = false
     @State private var showingAppLockMoveFailed = false
     @State private var showingAppLockPasscodeWarning = false
@@ -213,6 +218,8 @@ struct SettingsView: View {
                 messageBody: supportBody
             )
         }
+        .platformShareSheet(isPresented: $showingDiagnosticsShare,
+                            items: diagnosticsShareURL.map { [$0] } ?? [])
     }
 
     /// `trackedContent` with the alerts, the iCloud refresh and the importer.
@@ -227,6 +234,14 @@ struct SettingsView: View {
             Button("OK", role: .cancel) { showingSupportError = false }
         } message: {
             Text(supportErrorMessage)
+        }
+        .alert(
+            "Export Diagnostics",
+            isPresented: $showingDiagnosticsError
+        ) {
+            Button("OK", role: .cancel) { diagnosticsErrorMessage = nil }
+        } message: {
+            Text(diagnosticsErrorMessage ?? "")
         }
         .alert("App Lock Unavailable", isPresented: $showingAppLockUnavailable) {
             Button("OK", role: .cancel) { }
@@ -418,6 +433,47 @@ struct SettingsView: View {
         if importEarnedReviewAsk {
             importEarnedReviewAsk = false
             ReviewPrompt.momentFinished(codeCount: dataStore.codes.count)
+        }
+    }
+
+    /// Writes a `DiagnosticsReport` to a temporary file and offers it through the
+    /// system share sheet. Nothing is uploaded by the app itself: the person
+    /// decides where the file goes.
+    private func exportDiagnostics() {
+        let folders = TokenOrganizationStore(defaults: .standard)
+        let report = DiagnosticsReport.make(
+            codes: dataStore.codes,
+            appVersion: appMarketingVersion,
+            appBuild: appBuildNumber,
+            osName: PlatformApplication.osName,
+            osVersion: PlatformApplication.osVersion,
+            deviceModel: PlatformApplication.deviceModel,
+            locale: Locale.current.identifier,
+            syncEnabled: dataStore.isSyncEnabled,
+            syncStatus: dataStore.syncStatus,
+            folderCount: foldersEnabled ? folders.organization.folders.count : nil,
+            settings: DiagnosticsReport.Settings(
+                appLock: enableAppLock,
+                fetchIssuerLogos: fetchIssuerLogos,
+                privacyBlur: enablePrivacyBlur,
+                hideInAppSwitcher: hideCodesInAppSwitcher,
+                hideWhenScreenCaptured: hideCodesWhenScreenCaptured,
+                foldersEnabled: foldersEnabled,
+                appearance: appearanceModeRaw,
+                accentTheme: accentThemeRaw,
+                sendCodesToWatch: sendCodesToWatch
+            )
+        )
+
+        do {
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent(DiagnosticsReport.suggestedFileName)
+            try report.encodedJSON().write(to: url, options: .atomic)
+            diagnosticsShareURL = url
+            showingDiagnosticsShare = true
+        } catch {
+            diagnosticsErrorMessage = String(localized: "Couldn't create the diagnostics file.")
+            showingDiagnosticsError = true
         }
     }
 
@@ -1100,6 +1156,15 @@ struct SettingsView: View {
             }
             .platformPlainButton()
 
+            // A local, user-initiated snapshot for support. It never contains a
+            // code, a label, an account or a secret; see `DiagnosticsReport`.
+            Button {
+                exportDiagnostics()
+            } label: {
+                actionRowLabel("Export Diagnostics", systemImage: "doc.text.magnifyingglass")
+            }
+            .platformPlainButton()
+
             // The only review control the user owns. Apple's guidance is explicit
             // that the review *prompt* must not be raised from a button tap — it
             // may present nothing, and it does nothing at all in TestFlight — so a
@@ -1115,6 +1180,10 @@ struct SettingsView: View {
             if showsGroupHeaders {
                 Text("Help")
             }
+        } footer: {
+            Text("Includes app and device details to help with support. It never includes your codes or secrets.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 

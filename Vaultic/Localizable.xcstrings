@@ -4956,6 +4956,46 @@
         }
       }
     },
+    "Couldn't create the diagnostics file.": {
+      "localizations": {
+        "de-DE": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Diagnosedatei konnte nicht erstellt werden."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo crear el archivo de diagnóstico."
+          }
+        },
+        "fr-FR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de créer le fichier de diagnostic."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "診断ファイルを作成できませんでした。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível criar o arquivo de diagnóstico."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法创建诊断文件。"
+          }
+        }
+      }
+    },
     "Couldn’t create QR code": {
       "localizations": {
         "de-DE": {
@@ -6886,6 +6926,46 @@
         }
       }
     },
+    "Export Diagnostics": {
+      "localizations": {
+        "de-DE": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnose exportieren"
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar diagnóstico"
+          }
+        },
+        "fr-FR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le diagnostic"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "診断情報を書き出す"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar diagnóstico"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出诊断信息"
+          }
+        }
+      }
+    },
     "Export Tokens": {
       "localizations": {
         "de-DE": {
@@ -8134,6 +8214,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "可导入 Aegis、andOTP 和 2FAS 的未加密备份文件。删除的账户会在本设备上保留 %lld 天，可随时恢复。"
+          }
+        }
+      }
+    },
+    "Includes app and device details to help with support. It never includes your codes or secrets.": {
+      "localizations": {
+        "de-DE": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthält App- und Gerätedaten zur Unterstützung. Deine Codes und Geheimnisse sind nie enthalten."
+          }
+        },
+        "es-ES": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incluye datos de la app y del dispositivo para ayudar con el soporte. Nunca incluye tus códigos ni secretos."
+          }
+        },
+        "fr-FR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclut des informations sur l’app et l’appareil pour aider le support. Vos codes et secrets ne sont jamais inclus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポートに役立つアプリとデバイスの情報を含みます。コードやシークレットは含まれません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclui detalhes do app e do dispositivo para ajudar no suporte. Nunca inclui seus códigos ou segredos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含用于支持的应用和设备信息，绝不包含你的验证码或密钥。"
           }
         }
       }
