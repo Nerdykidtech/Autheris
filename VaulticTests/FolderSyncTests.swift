@@ -112,7 +112,11 @@ final class FolderSyncTests: XCTestCase {
 
         XCTAssertNotNil(store.organization.modifiedAt)
         XCTAssertEqual(reported, 1)
-        XCTAssertEqual(TokenOrganizationStore(defaults: defaults).organization.folders.map(\.name), ["Work"])
+        let reloaded = TokenOrganizationStore(defaults: defaults)
+        XCTAssertEqual(reloaded.organization.folders.map(\.name), ["Work"])
+        // Suspend before the main-actor stores are freed; releasing them with no
+        // suspension aborts on iOS 26 (`swift_task_deinitOnExecutor`).
+        await Task.yield()
     }
 
     func testAChangeThatChangesNothingIsNotStampedOrReported() async throws {
@@ -128,6 +132,7 @@ final class FolderSyncTests: XCTestCase {
 
         XCTAssertNil(store.organization.modifiedAt)
         XCTAssertEqual(reported, 0)
+        await Task.yield()
     }
 
     func testAnAdoptedCopyKeepsItsTimestampAndIsNotReportedBack() async throws {
@@ -148,5 +153,6 @@ final class FolderSyncTests: XCTestCase {
         XCTAssertEqual(store.organization.folders.map(\.name), ["Shared"])
         XCTAssertEqual(store.organization.modifiedAt, later)
         XCTAssertEqual(reported, 0, "an adopted copy is not sent straight back")
+        await Task.yield()
     }
 }

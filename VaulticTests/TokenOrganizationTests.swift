@@ -164,5 +164,8 @@ final class TokenOrganizationTests: XCTestCase {
 
         store.update { _ in }
         XCTAssertEqual(store.organization.folders.count, 1)
+        // Suspend before the main-actor stores are freed; releasing them with no
+        // suspension aborts on iOS 26 (`swift_task_deinitOnExecutor`).
+        await Task.yield()
     }
 }
